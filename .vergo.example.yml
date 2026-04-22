@@ -1,0 +1,24 @@
+version: 1
+mode: sandbox
+
+checks:
+  - name: unit-tests
+    command: npm test
+    timeoutSec: 600
+
+  - name: api-smoke
+    command: curl -sSf http://localhost:3000/api/health
+    timeoutSec: 60
+
+env:
+  required:
+    - TEST_DATABASE_URL
+    - REDIS_URL
+    - STRIPE_API_KEY
+
+report:
+  include:
+    - setup_plan
+    - failed_checks
+    - artifact_links
+    - confidence_score
